@@ -1,0 +1,528 @@
+/* Fire Translate – hint and dictionary panel (isolated, high z-index) */
+
+.fire-translate-hint {
+  position: fixed;
+  z-index: 2147483647;
+  padding: 6px 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a1a1a;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.fire-translate-hint:hover {
+  background: #f0f0f0;
+  border-color: #999;
+}
+
+.fire-translate-hint.fire-translate-hint--loading {
+  cursor: default;
+  opacity: 0.8;
+}
+
+/* Dictionary panel – fixed sidebar */
+.fire-translate-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  max-width: 90vw;
+  height: 100%;
+  overflow-y: auto;
+  z-index: 2147483646;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #fafafa;
+  border-left: 1px solid #ddd;
+  box-shadow: -2px 0 12px rgba(0, 0, 0, 0.08);
+}
+
+.fire-translate-panel.fire-translate-panel--collapsed {
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-left: none;
+}
+
+.fire-translate-panel__header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  z-index: 1;
+}
+
+.fire-translate-panel__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+}
+
+.fire-translate-panel__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.fire-translate-panel__export,
+.fire-translate-panel__toggle {
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #555;
+  background: transparent;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.fire-translate-panel__export:hover,
+.fire-translate-panel__toggle:hover {
+  background: #eee;
+}
+
+.fire-translate-panel__list {
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+}
+
+.fire-translate-panel__group {
+  margin-bottom: 16px;
+  list-style: none;
+}
+
+.fire-translate-panel__group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.fire-translate-panel__group-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.fire-translate-panel__training {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #0a84ff;
+  background: transparent;
+  border: 1px solid #0a84ff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.fire-translate-panel__training:hover {
+  background: #0a84ff;
+  color: #fff;
+}
+
+.fire-translate-panel__group-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fire-translate-panel__entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #eee;
+  word-break: break-word;
+}
+
+.fire-translate-panel__entry-inner {
+  flex: 1;
+  min-width: 0;
+}
+
+.fire-translate-panel__word {
+  font-weight: 600;
+  color: #333;
+}
+
+.fire-translate-panel__translation {
+  margin-top: 4px;
+  color: #555;
+  font-size: 13px;
+}
+
+.fire-translate-panel__remove {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: #888;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.fire-translate-panel__remove:hover {
+  color: #c00;
+  background: #fee;
+}
+
+.fire-translate-panel__empty {
+  padding: 24px 16px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+}
+
+/* Tab to expand panel when collapsed */
+.fire-translate-panel-tab {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 64px;
+  z-index: 2147483645;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #666;
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.5px;
+}
+
+.fire-translate-panel-tab:hover {
+  background: #e5e5e5;
+}
+
+.fire-translate-panel-tab.fire-translate-panel-tab--hidden {
+  display: none;
+}
+
+/* Dark theme – panel, hint, tab */
+.fire-translate-hint.fire-translate-hint--dark {
+  color: #e5e5e7;
+  background: #2c2c2e;
+  border-color: #48484a;
+}
+
+.fire-translate-hint.fire-translate-hint--dark:hover {
+  background: #3a3a3c;
+  border-color: #636366;
+}
+
+.fire-translate-panel.fire-translate-panel--dark {
+  background: #1c1c1e;
+  color: #e5e5e7;
+  border-left-color: #38383a;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__header {
+  background: #2c2c2e;
+  border-bottom-color: #38383a;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__title {
+  color: #e5e5e7;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__export,
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__toggle {
+  color: #98989e;
+  border-color: #48484a;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__export:hover,
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__toggle:hover {
+  background: #3a3a3c;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__group-head {
+  border-bottom-color: #38383a;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__group-title {
+  color: #98989e;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__training {
+  color: #64b5ff;
+  border-color: #64b5ff;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__training:hover {
+  background: #64b5ff;
+  color: #1c1c1e;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__entry {
+  background: #2c2c2e;
+  border-color: #38383a;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__word {
+  color: #e5e5e7;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__translation {
+  color: #98989e;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__remove {
+  color: #98989e;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__remove:hover {
+  color: #ff6b6b;
+  background: #3a2020;
+}
+
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-panel__empty {
+  color: #98989e;
+}
+
+.fire-translate-panel-tab.fire-translate-panel-tab--dark {
+  color: #98989e;
+  background: #2c2c2e;
+  border-color: #38383a;
+}
+
+.fire-translate-panel-tab.fire-translate-panel-tab--dark:hover {
+  background: #3a3a3c;
+}
+
+/* Training view */
+.fire-translate-training {
+  padding: 12px 16px;
+  background: #fafafa;
+  min-height: 200px;
+}
+
+.fire-translate-training-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.fire-translate-training-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.fire-translate-training-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: #666;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.fire-translate-training-close:hover {
+  background: #eee;
+  color: #333;
+}
+
+.fire-translate-training-progress {
+  font-size: 13px;
+  color: #666;
+  margin: 0 0 12px 0;
+}
+
+.fire-translate-training-prompt {
+  font-size: 14px;
+  color: #333;
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+}
+
+.fire-translate-training-prompt strong {
+  font-weight: 600;
+}
+
+.fire-translate-training-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.fire-translate-training-submit {
+  padding: 10px 20px;
+  font-size: 14px;
+  background: #0a84ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.fire-translate-training-submit:hover {
+  background: #0060df;
+}
+
+.fire-translate-training-results {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.fire-translate-training-results-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #333;
+}
+
+.fire-translate-training-results-score {
+  font-size: 24px;
+  font-weight: 600;
+  color: #0a84ff;
+  margin: 0 0 12px 0;
+}
+
+.fire-translate-training-wrong {
+  font-size: 12px;
+  color: #666;
+  margin: 0 0 16px 0;
+  text-align: left;
+  word-break: break-word;
+}
+
+.fire-translate-training-back {
+  padding: 10px 20px;
+  font-size: 14px;
+  background: #0a84ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.fire-translate-training-back:hover {
+  background: #0060df;
+}
+
+/* Confetti */
+.fire-translate-confetti-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.fire-translate-confetti-particle {
+  position: absolute;
+  border-radius: 2px;
+  animation: fire-translate-confetti-fall linear forwards;
+}
+
+@keyframes fire-translate-confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(400px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Training dark theme */
+.fire-translate-training.fire-translate-training--dark,
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-training {
+  background: #1c1c1e;
+}
+
+.fire-translate-training.fire-translate-training--dark .fire-translate-training-title,
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-training .fire-translate-training-title {
+  color: #e5e5e7;
+}
+
+.fire-translate-training.fire-translate-training--dark .fire-translate-training-close,
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-training .fire-translate-training-close {
+  color: #98989e;
+}
+
+.fire-translate-training.fire-translate-training--dark .fire-translate-training-close:hover,
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-training .fire-translate-training-close:hover {
+  background: #3a3a3c;
+  color: #e5e5e7;
+}
+
+.fire-translate-training.fire-translate-training--dark .fire-translate-training-progress,
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-training .fire-translate-training-progress {
+  color: #98989e;
+}
+
+.fire-translate-training.fire-translate-training--dark .fire-translate-training-prompt,
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-training .fire-translate-training-prompt {
+  color: #e5e5e7;
+}
+
+.fire-translate-training.fire-translate-training--dark .fire-translate-training-input,
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-training .fire-translate-training-input {
+  background: #2c2c2e;
+  border-color: #48484a;
+  color: #e5e5e7;
+}
+
+.fire-translate-training.fire-translate-training--dark .fire-translate-training-results-title,
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-training .fire-translate-training-results-title {
+  color: #e5e5e7;
+}
+
+.fire-translate-training.fire-translate-training--dark .fire-translate-training-wrong,
+.fire-translate-panel.fire-translate-panel--dark .fire-translate-training .fire-translate-training-wrong {
+  color: #98989e;
+}
